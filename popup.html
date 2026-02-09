@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grammar Assistant</title>
+  <style>
+    body{font:13px system-ui;margin:12px;min-width:260px}
+    .row{display:flex;align-items:center;justify-content:space-between;margin:8px 0}
+    button{padding:6px 10px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer}
+    .muted{color:#666}
+  </style>
+</head>
+<body>
+  <h3>Grammar Assistant</h3>
+  <div class="row"><span>Uitgeschakeld op deze site</span><input id="toggleSite" type="checkbox" /></div>
+  <div class="row"><button id="checkNow">Check now</button><button id="fixAll">Fix all</button></div>
+  <p class="muted" id="status">Issues: 0</p>
+  <p class="muted">Privacy: local/mock by default. Configureer endpoint in opties.</p>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
