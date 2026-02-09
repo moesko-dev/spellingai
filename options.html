@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grammar Assistant opties</title>
+  <style>
+    body{font:14px system-ui;max-width:720px;margin:24px auto;padding:0 16px}
+    label{display:block;margin:12px 0 4px}
+    input,select,textarea{width:100%;padding:8px}
+    .row{margin:12px 0}
+    button{padding:8px 12px;border-radius:8px;border:1px solid #bbb;background:#fff}
+    .muted{color:#666}
+  </style>
+</head>
+<body>
+  <h2>Grammar Assistant instellingen</h2>
+  <p class="muted">Privacy-first: standaard mock/local mode, geen externe calls.</p>
+
+  <label for="language">Taal / dialect</label>
+  <select id="language">
+    <option value="en-US">English (US)</option>
+    <option value="en-GB">English (UK)</option>
+    <option value="nl-NL">Nederlands (NL)</option>
+  </select>
+
+  <label for="mode">Checker mode</label>
+  <select id="mode">
+    <option value="mock">Local/mock mode (offline)</option>
+    <option value="languagetool">LanguageTool endpoint</option>
+  </select>
+
+  <label for="endpointUrl">LanguageTool server URL</label>
+  <input id="endpointUrl" type="url" placeholder="https://your-languagetool.example.com" />
+
+  <div class="row">
+    <label><input id="allowRemote" type="checkbox" /> Sta remote checks toe</label>
+  </div>
+
+  <label for="disabledDomains">Uitgeschakeld op domeinen (1 per regel)</label>
+  <textarea id="disabledDomains" rows="6" placeholder="example.com"></textarea>
+
+  <button id="save">Opslaan</button>
+  <p id="saved" class="muted"></p>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

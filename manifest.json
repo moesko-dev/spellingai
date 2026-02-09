@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Grammar Assistant",
+  "description": "Realtime grammar, spelling and punctuation suggestions with privacy-first controls.",
+  "version": "0.1.0",
+  "permissions": ["storage", "activeTab", "scripting", "tabs"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Grammar Assistant",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}
